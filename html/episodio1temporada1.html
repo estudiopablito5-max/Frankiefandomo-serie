@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yo Soy Frankie - Temporada 1, Episodio 1</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" href="../frankie-favicon.png">
+    <style>
+        .episode-container {
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .video-options {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .video-option {
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-pink));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .video-option.active {
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .video-option:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        .video-player {
+            flex: 1;
+            position: relative;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(var(--background-dark), var(--background-dark)) padding-box,
+                        linear-gradient(45deg, var(--primary-blue), var(--secondary-pink)) border-box;
+        }
+
+        .video-player iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 13px;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .episode-container {
+                flex-direction: column;
+            }
+
+            .video-options {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .video-option {
+                width: 80%;
+                text-align: center;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="holographic-overlay"></div>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../frankie-logo.png" alt="Logo de Yo Soy Frankie">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../temporada1.html">Volver a Temporada 1</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="episode-container">
+            <div class="video-player">
+                <iframe id="video-iframe" width="560" height="315" src="//sendvid.com/embed/a623mq3o" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="episode-info-container">
+                <h1>Reinicio del Sistema</h1>
+                <div class="episode-metadata">
+                    <span>Temporada 1, Episodio 1</span>
+                </div>
+                <p class="episode-full-description">
+                    En este primer episodio, Frankie se enfrenta a la revelación de su verdadera identidad como un androide único.
+                    Su viaje de autodescubrimiento comienza cuando empieza a comprender la complejidad de sus emociones y su lugar en el mundo.
+                </p>
+
+                <div class="key-moments">
+                    <h3>Momentos Clave</h3>
+                    <ul>
+                        <li>Primera vez que Frankie va a la escuela</li>
+                        <li>Conoce a sus nuevos amigos</li>
+                        <li>Descubre sus habilidades especiales</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="video-options">
+            <button class="video-option active" onclick="changePlayer('sendvid')">Opción 1 (SendVid)</button>
+            <button class="video-option" onclick="changePlayer('vimeo')">Opción 2 (Vimeo)</button>
+            <button class="video-option" onclick="changePlayer('drive')">Opción 3 (Google Drive)</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>2023 Sitio de Fans de Yo Soy Frankie | Tributo No Oficial de Nickelodeon</p>
+        </div>
+    </footer>
+
+    <script>
+        const videoSources = {
+            sendvid: '//sendvid.com/embed/a623mq3o',
+            vimeo: 'https://player.vimeo.com/video/1087442474?h=530dcfdaed&badge=0&autopause=0&player_id=0&app_id=58479',
+            drive: 'https://drive.google.com/file/d/1im-WWhb_enbGODRiTNehLv-J226clMVx/preview'
+        };
+
+        function changePlayer(source) {
+            const iframe = document.getElementById('video-iframe');
+            const buttons = document.querySelectorAll('.video-option');
+
+            // Reset all buttons
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Activate selected button
+            event.target.classList.add('active');
+
+            // Change video source
+            iframe.src = videoSources[source];
+        }
+    </script>
+</body>
+</html>
